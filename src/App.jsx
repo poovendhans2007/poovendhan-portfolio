@@ -23,13 +23,13 @@ const quests = [
   { name: 'Harbor Container Detector', tag: '1st place, Ship-Up Hackathon', demo: 'https://poovendhans2007.github.io/harbour-project/',
     text: 'Built in 6 hours as the frontend developer. It identifies and tracks harbor containers by their unique Container IDs, with no physical sensors.',
     stack: 'HTML, CSS, JavaScript' },
-  { name: 'AI-Based Traffic Signal Simulation', tag: '4th place, Yutsava\u201926 Project Expo',
+  { name: 'AI-Based Traffic Signal Simulation', tag: '4th place, Yutsava’26 Project Expo',
     text: 'Team project that uses YOLO to detect and count vehicles in real time and manage traffic signals.',
     stack: 'Python, YOLO' },
 ]
 
 const loot = [
-  { t: 'Best Innovation, Project Expo', s: 'SREC Utsava\u201926, 30\u201331 Jan 2026', f: 'utsava26-best-innovation.pdf' },
+  { t: 'Best Innovation, Project Expo', s: 'SREC Utsava’26, 30–31 Jan 2026', f: 'utsava26-best-innovation.pdf' },
   { t: '1st place, Ship-Up Hackathon', s: 'K.S.R. College of Engineering, 29 Apr 2026', f: 'shipup-hackathon-1st-place.pdf' },
   { t: 'GenAI Powered Data Analytics', s: 'TATA x Forage job simulation, 10 Dec 2026', f: 'forage-tata-genai-analytics.pdf' },
 ]
@@ -38,28 +38,37 @@ const more = ['National level paper presentation at PSGTech', 'Y-Hack (IEEE) 24-
 
 export default function App() {
   const [resume, setResume] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
   useEffect(() => {
-    const k = (e) => e.key === 'Escape' && setResume(false)
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+    const k = (e) => e.key === 'Escape' && (setResume(false), setMenuOpen(false))
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
   }, [])
-  const [lit, setLit] = useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
       <header className="top">
-        <b className="logo">PS</b>
-        <nav>{levels.map(l => <a key={l.id} href={'#' + l.id}>{l.title}</a>)}</nav>
+        <a className="logo" href="#home" aria-label="Poovendhan home">PS</a>
+        <button className="menu-toggle" type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          <span /><span /><span />
+        </button>
+        <nav className={menuOpen ? 'nav-open' : ''} aria-label="Main navigation">
+          {levels.map(l => <a key={l.id} href={'#' + l.id} onClick={closeMenu}>{l.title}</a>)}
+        </nav>
       </header>
 
-      <section className="hero">
+      <section className="hero" id="home">
         <div className="stars" />
+        <img className="profile-photo" src={import.meta.env.BASE_URL + 'images/profile-photo.png'} alt="Portrait of Poovendhan S" />
         <p className="hi">Hi, I'm</p>
         <h1>Poovendhan S</h1>
         <p className="role">Frontend developer, CS undergrad</p>
         <p className="tag">I build web apps that feel good to use, and I like winning hackathons while I'm at it.</p>
-        <button className={'torch' + (lit ? ' on' : '')} onClick={() => setLit(!lit)} aria-pressed={lit}>
-          <span className="flame" />{lit ? 'Torch lit. Scroll down.' : 'Light the torch to start'}
-        </button>
         <div className="ridge" />
       </section>
 
